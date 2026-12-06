@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tech Club Studios — Interactive Walkthrough &amp; Live Playground</title>
+  <title>Tech Club Studios — Interactive Guide &amp; Playground</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,18 +32,34 @@
     };
   </script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Inter', sans-serif;
       background-color: #FAF8F4;
       color: #112D4E;
     }
 
+    /* Generous scroll clearance so floating Jump To Section: bar rests cleanly in inter-section gaps without overlapping headings or sections above */
     section[id$="-section"] {
-      scroll-margin-top: 6rem;
+      scroll-margin-top: 10.5rem;
+      padding-top: 2.25rem;
     }
 
     h1, h2, h3, h4, .font-display {
       font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Crisp readability for vibrant #FEBE02 yellow/gold headline text over light surfaces */
+    .tc-yellow-headline {
+      color: #FEBE02;
+      -webkit-text-stroke: 0.75px #112D4E;
+      text-shadow:
+        0 2px 0 #112D4E,
+        1px 2px 0 rgba(17, 45, 78, 0.55),
+        0 4px 10px rgba(17, 45, 78, 0.14);
     }
 
     .drawing-canvas {
@@ -76,27 +92,12 @@
         box-shadow: 0 0 0 8px rgba(44, 102, 56, 0);
       }
     }
-
-    @media print {
-      body {
-        background-color: #ffffff !important;
-        color: #112D4E !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-card {
-        box-shadow: none !important;
-        border: 1.5px solid #E5DFD3 !important;
-        break-inside: avoid;
-      }
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-tcBg text-tcNavy">
 
   <!-- ==================== 1. HEADER & AUDIENCE MODE SWITCHER ==================== -->
-  <header class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 no-print">
+  <header class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
     <div class="bg-white rounded-2xl border-2 border-tcBorder border-b-4 border-b-tcGold shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
       <div class="flex items-center gap-4">
         <!-- Clickable "TC" Home Logo Button -->
@@ -114,22 +115,25 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-0.5 rounded-full bg-tcCream text-tcNavy border border-tcGold">
-              Grades 1–3 • Interactive Guide
+              Interactive Guide
             </span>
             <span id="active-audience-badge" class="text-xs font-bold px-3 py-0.5 rounded-full bg-tcGreenSoft text-tcGreen border border-tcGreen">
               Grades 1–3 Students
             </span>
           </div>
           <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-tcNavy leading-tight mt-1">
-            Tech Club Studios — Interactive Guide &amp; Playground
+            <span class="block">Tech Club Studios</span>
+            <span class="block text-xl sm:text-3xl font-extrabold tc-yellow-headline leading-snug mt-0.5">
+              Interactive Guide &amp; Playground
+            </span>
           </h1>
-          <p class="text-sm sm:text-base text-tcMuted mt-0.5">
+          <p class="text-sm sm:text-base text-tcMuted mt-1">
             Walk through every feature step by step, explore the studio screen, and try drawing, voice notes, photos, and video live!
           </p>
         </div>
       </div>
 
-      <!-- Audience Switcher Pills (Students vs. Facilitators ONLY) -->
+      <!-- Audience Switcher Pills (Grades 1–3 Students vs. Facilitators ONLY) -->
       <div class="flex flex-col sm:items-end gap-1.5 shrink-0">
         <span class="text-[11px] font-extrabold uppercase tracking-wider text-tcMuted">
           Audience View
@@ -156,22 +160,29 @@
     </div>
   </header>
 
-  <!-- ==================== 1B. QUICK SECTION JUMP BAR ==================== -->
+  <!-- ==================== 1B. FLOATING DARK NAVY "JUMP TO SECTION:" BAR ==================== -->
   <nav
     id="quick-section-nav"
-    aria-label="Jump to studio guide sections"
-    class="sticky top-2 z-30 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 no-print"
+    aria-label="Jump To Section navigation"
+    class="sticky top-5 z-40 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 pb-4 transition-all duration-200"
   >
-    <div class="bg-white/95 backdrop-blur rounded-2xl border-2 border-tcBorder shadow-sm px-3.5 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-      <span class="text-[11px] font-extrabold uppercase tracking-wider text-tcMuted px-1 shrink-0">
-        Jump to Section:
-      </span>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 md:justify-end">
+    <div id="quick-section-nav-card" class="bg-tcNavy text-white rounded-2xl border-2 border-tcGold shadow-lg px-4 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 ring-2 ring-tcNavy/15">
+      <div class="flex items-center justify-between lg:justify-start gap-2 shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-tcGold px-1">
+          <span aria-hidden="true">🧭</span>
+          <span>Jump To Section:</span>
+        </span>
+        <span id="active-section-indicator" class="lg:hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-tcCream border border-white/20">
+          5-Step Walkthrough
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 flex-1 lg:justify-end">
         <button
           type="button"
           id="nav-jump-walkthrough"
           onclick="jumpToSection('walkthrough-section')"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavy text-white border border-tcNavy hover:brightness-110 cursor-pointer transition"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcGold text-tcNavy border border-tcGold shadow-xs hover:brightness-105 cursor-pointer transition"
         >
           5-Step Interactive Walkthrough
         </button>
@@ -179,7 +190,7 @@
           type="button"
           id="nav-jump-simulator"
           onclick="jumpToSection('simulator-section')"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcBg text-tcNavy border border-tcBorder hover:bg-tcCream hover:border-tcNavy cursor-pointer transition"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavyDark text-white border border-white/25 hover:bg-white/15 hover:border-tcGold cursor-pointer transition"
         >
           Interactive Workspace Simulator
         </button>
@@ -187,24 +198,24 @@
           type="button"
           id="nav-jump-playground"
           onclick="jumpToSection('playground-section')"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcBg text-tcNavy border border-tcBorder hover:bg-tcCream hover:border-tcNavy cursor-pointer transition"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavyDark text-white border border-white/25 hover:bg-white/15 hover:border-tcGold cursor-pointer transition"
         >
           Live Interactive Playground
         </button>
         <button
           type="button"
-          id="nav-jump-checklist"
+          id="nav-jump-certificate"
           onclick="jumpToSection('checklist-section')"
-          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcCream text-tcNavy border border-tcGold hover:brightness-95 cursor-pointer transition"
+          class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcCream text-tcNavy border border-tcGold shadow-xs hover:brightness-95 cursor-pointer transition"
         >
-          My Checklist
+          Get My Certificate
         </button>
       </div>
     </div>
   </nav>
 
   <!-- ==================== 2. NON-BLOCKING STATUS BANNER ==================== -->
-  <div id="status-banner" role="status" aria-live="polite" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3 no-print">
+  <div id="status-banner" role="status" aria-live="polite" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3">
     <div id="status-banner-inner" class="rounded-xl px-4 py-3 text-sm font-semibold flex items-center justify-between gap-3 border shadow-sm bg-white text-tcNavy border-tcBorder">
       <div class="flex items-center gap-2.5">
         <span id="status-banner-icon" class="font-extrabold">★</span>
@@ -220,11 +231,11 @@
     </div>
   </div>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-8">
+  <!-- Main Content with Spacious Section Gaps so the Floating Bar Rests Comfortably Between Sections -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-10 pb-16 flex-1 space-y-24 sm:space-y-28">
 
     <!-- ==================== 3. 5-STEP INTERACTIVE WALKTHROUGH ==================== -->
-    <section id="walkthrough-section" aria-labelledby="walkthrough-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-6 space-y-5">
+    <section id="walkthrough-section" aria-labelledby="walkthrough-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-7 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-tcBorder pb-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-tcMuted">
@@ -235,7 +246,7 @@
           </h2>
         </div>
 
-        <div class="flex items-center gap-2 self-start sm:self-auto no-print">
+        <div class="flex items-center gap-2 self-start sm:self-auto">
           <button
             type="button"
             id="btn-step-prev"
@@ -256,7 +267,7 @@
       </div>
 
       <!-- Step Tabs 1..5 -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 no-print" role="tablist" aria-label="5 walkthrough steps">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5" role="tablist" aria-label="5 walkthrough steps">
         <button type="button" id="step-tab-1" onclick="selectWalkthroughStep(1)" class="p-3 rounded-xl border-2 text-left transition cursor-pointer"></button>
         <button type="button" id="step-tab-2" onclick="selectWalkthroughStep(2)" class="p-3 rounded-xl border-2 text-left transition cursor-pointer"></button>
         <button type="button" id="step-tab-3" onclick="selectWalkthroughStep(3)" class="p-3 rounded-xl border-2 text-left transition cursor-pointer"></button>
@@ -269,7 +280,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b border-tcBorder pb-4">
           <div>
             <span id="step-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-tcNavy text-tcGold inline-block">
-              Step 1 of 5
+              Step 1 of 5 • Setup &amp; Home Screen
             </span>
             <h3 id="step-title" class="text-2xl font-bold text-tcNavy mt-2"></h3>
             <p id="step-overview" class="text-sm sm:text-base text-tcMuted mt-1"></p>
@@ -277,7 +288,7 @@
           <button
             type="button"
             onclick="spotlightStepInSimulator()"
-            class="px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs sm:text-sm shrink-0 cursor-pointer transition self-start md:self-center no-print"
+            class="px-4 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs sm:text-sm shrink-0 cursor-pointer transition self-start md:self-center"
           >
             🎯 Spotlight in Studio Screen
           </button>
@@ -308,7 +319,7 @@
     </section>
 
     <!-- ==================== 4. INTERACTIVE WORKSPACE SIMULATOR (HOTSPOTS 1–6) ==================== -->
-    <section id="simulator-section" aria-labelledby="simulator-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-6 space-y-5">
+    <section id="simulator-section" aria-labelledby="simulator-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-7 space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-tcBorder pb-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-tcMuted">
@@ -323,7 +334,7 @@
         </div>
 
         <!-- Mini Simulator Controls -->
-        <div class="flex flex-wrap items-center gap-2 no-print">
+        <div class="flex flex-wrap items-center gap-2">
           <label for="sim-code-picker" class="text-xs font-extrabold uppercase tracking-wide text-tcMuted">Sample Code:</label>
           <select
             id="sim-code-picker"
@@ -367,7 +378,7 @@
                 id="hotspot-trigger-2"
                 onclick="selectHotspot(2)"
                 class="relative w-12 h-12 rounded-xl bg-tcNavy text-tcGold border-2 border-tcGold font-display font-bold text-xl flex items-center justify-center cursor-pointer transition hover:scale-105"
-                title="Hotspot 2: TC Home Button & Activity Tabs"
+                title="Hotspot 2: Setup & Home Screen & Activity Tabs"
               >
                 TC
                 <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-tcGold text-tcNavy border-2 border-tcNavy text-xs font-extrabold flex items-center justify-center">2</span>
@@ -510,7 +521,7 @@
             <span id="inspector-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-tcNavy text-tcGold">
               Hotspot 1 Selected
             </span>
-            <div class="flex gap-1 no-print">
+            <div class="flex gap-1">
               <button type="button" onclick="selectHotspot(1)" class="w-7 h-7 rounded-lg bg-white border border-tcBorder text-xs font-extrabold text-tcNavy hover:bg-tcCream cursor-pointer">1</button>
               <button type="button" onclick="selectHotspot(2)" class="w-7 h-7 rounded-lg bg-white border border-tcBorder text-xs font-extrabold text-tcNavy hover:bg-tcCream cursor-pointer">2</button>
               <button type="button" onclick="selectHotspot(3)" class="w-7 h-7 rounded-lg bg-white border border-tcBorder text-xs font-extrabold text-tcNavy hover:bg-tcCream cursor-pointer">3</button>
@@ -525,7 +536,7 @@
 
           <div id="inspector-notes" class="space-y-3"></div>
 
-          <div class="rounded-xl bg-white border-2 border-tcGold p-3.5 space-y-2.5 no-print">
+          <div class="rounded-xl bg-white border-2 border-tcGold p-3.5 space-y-2.5">
             <p class="text-xs font-extrabold uppercase tracking-wide text-tcNavy">Interactive Mini-Control</p>
             <p id="inspector-hint" class="text-xs text-tcMuted"></p>
             <div class="flex flex-wrap gap-2">
@@ -551,7 +562,7 @@
     </section>
 
     <!-- ==================== 5. LIVE INTERACTIVE PLAYGROUND ==================== -->
-    <section id="playground-section" aria-labelledby="playground-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-6 space-y-6">
+    <section id="playground-section" aria-labelledby="playground-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-7 space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-tcBorder pb-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-tcGreen">
@@ -568,7 +579,7 @@
         <button
           type="button"
           onclick="resetLivePlayground()"
-          class="px-3.5 py-2 rounded-xl border border-tcBorder bg-tcCream text-tcNavy hover:brightness-95 font-bold text-xs sm:text-sm cursor-pointer transition self-start sm:self-auto no-print"
+          class="px-3.5 py-2 rounded-xl border border-tcBorder bg-tcCream text-tcNavy hover:brightness-95 font-bold text-xs sm:text-sm cursor-pointer transition self-start sm:self-auto"
         >
           Reset Playground
         </button>
@@ -587,7 +598,7 @@
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 no-print">
+          <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onclick="openBigDrawingModal()"
@@ -621,7 +632,7 @@
         </div>
 
         <!-- Swatches & Brush Sizes -->
-        <div class="rounded-xl bg-white border border-tcBorder p-3 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="rounded-xl bg-white border border-tcBorder p-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Playground marker colors">
             <span class="text-xs font-extrabold uppercase tracking-wide text-tcMuted mr-1">Colors:</span>
             <button type="button" data-color="#112D4E" onclick="setPlaygroundColor('#112D4E')" aria-label="Tech Club Navy" class="pg-color-btn w-7 h-7 rounded-full bg-tcNavy border-2 border-white ring-2 ring-tcNavy cursor-pointer transition transform hover:scale-110"></button>
@@ -646,7 +657,7 @@
         <!-- Live Drawing Canvas + Drag-to-Resize Handle -->
         <div class="rounded-2xl overflow-hidden border-2 border-tcBorder bg-white shadow-xs">
           <canvas id="pg-canvas" class="drawing-canvas"></canvas>
-          <div id="pg-resize-handle" data-resize-for="pg-canvas" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition no-print" title="Drag down to make this drawing box taller">
+          <div id="pg-resize-handle" data-resize-for="pg-canvas" class="canvas-resize-handle bg-tcBg hover:bg-tcCream border-t border-tcBorder py-1.5 px-3 text-center text-xs font-bold text-tcMuted flex items-center justify-center gap-1.5 transition" title="Drag down to make this drawing box taller">
             <span>⋮⋮ Drag down to make taller</span>
           </div>
         </div>
@@ -682,7 +693,7 @@
                 <button
                   type="button"
                   onclick="toggleDictation('pg-label-input', this)"
-                  class="pg-mic-trigger px-3.5 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition no-print"
+                  class="pg-mic-trigger px-3.5 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition"
                 >
                   🎤 Talk Into Mic
                 </button>
@@ -704,13 +715,13 @@
                 <button
                   type="button"
                   onclick="toggleDictation('pg-sentence-textarea', this)"
-                  class="pg-mic-trigger px-3.5 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition self-stretch sm:self-start no-print"
+                  class="pg-mic-trigger px-3.5 py-2.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs shrink-0 cursor-pointer transition self-stretch sm:self-start"
                 >
                   🎤 Talk Into Mic
                 </button>
               </div>
 
-              <div class="pt-1 flex flex-wrap items-center justify-between gap-2 no-print">
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
                 <span class="text-[11px] font-semibold text-tcMuted">Need a quick test phrase?</span>
                 <button
                   type="button"
@@ -747,7 +758,7 @@
           <div class="rounded-xl bg-white border border-tcBorder p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-xs sm:text-sm font-bold text-tcNavy">Build Photo</span>
-              <div class="flex flex-wrap items-center gap-2 no-print">
+              <div class="flex flex-wrap items-center gap-2">
                 <label
                   for="pg-photo-file"
                   class="px-3 py-1.5 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs cursor-pointer transition"
@@ -801,7 +812,7 @@
               </span>
             </div>
 
-            <div class="flex flex-wrap gap-2 no-print">
+            <div class="flex flex-wrap gap-2">
               <button
                 type="button"
                 id="pg-record-start-btn"
@@ -862,25 +873,21 @@
     </section>
 
     <!-- ==================== 6. ROLE-EXCLUSIVE CHECKLISTS & STUDENT REWARD ==================== -->
-    <section id="checklist-section" aria-labelledby="checklist-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-6 space-y-5 print-card">
+    <section id="checklist-section" aria-labelledby="checklist-heading" class="bg-white rounded-2xl border-2 border-tcBorder shadow-sm p-5 sm:p-7 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-tcBorder pb-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-tcMuted">
             Interactive Checklists
           </span>
           <h2 id="checklist-heading" class="text-2xl sm:text-3xl font-bold text-tcNavy mt-0.5">
-            Practice &amp; Session Checklists
+            Session Checklist &amp; Certificate
           </h2>
+          <p class="text-sm text-tcMuted mt-1">
+            After you check off the items on this list you will be able to claim your Digital Maker Badge and Certificate.
+          </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2 no-print">
-          <button
-            type="button"
-            onclick="window.print()"
-            class="px-3.5 py-2 rounded-xl bg-tcNavy text-white hover:bg-tcNavyDark font-bold text-xs sm:text-sm cursor-pointer transition"
-          >
-            🖨 Print Checklist
-          </button>
+        <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
           <button
             type="button"
             onclick="resetCheckmarks()"
@@ -954,7 +961,7 @@
                   oninput="renderStudentCertificatePreview()"
                   class="w-full rounded-xl border-2 border-tcNavy bg-white px-3.5 py-2.5 text-sm sm:text-base font-bold text-tcNavy focus:outline-none focus:ring-2 focus:ring-tcGold"
                 />
-                <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <div class="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
                     id="btn-download-student-certificate"
@@ -997,7 +1004,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-white border-t-2 border-tcBorder py-4 px-4 sm:px-6 text-xs font-semibold text-tcMuted no-print">
+  <footer class="bg-white border-t-2 border-tcBorder py-4 px-4 sm:px-6 text-xs font-semibold text-tcMuted">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
       <p>Tech Club Studios — Grades 1–3 Interactive Walkthrough &amp; Live Playground</p>
       <p>Privacy Reminder: Use Secret Codes only—no student real names.</p>
@@ -1005,7 +1012,7 @@
   </footer>
 
   <!-- Full-Screen "Make Bigger" Drawing Modal -->
-  <div id="big-drawing-modal" style="position: fixed; inset: 0; z-index: 9999;" class="hidden bg-tcNavy/85 flex-col p-2 sm:p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="big-drawing-modal-title">
+  <div id="big-drawing-modal" style="position: fixed; inset: 0; z-index: 9999;" class="hidden bg-tcNavy/85 flex-col p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="big-drawing-modal-title">
     <div class="bg-white rounded-2xl border-2 border-tcGold shadow-2xl flex flex-col flex-1 overflow-hidden max-w-6xl w-full mx-auto">
       <div class="bg-tcNavy text-white px-4 py-3 border-b-4 border-tcGold flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 shrink-0">
         <div class="flex items-center justify-between gap-2">
@@ -1071,8 +1078,8 @@
   <script>
     const WALKTHROUGH_STEPS = {
       1: {
-        badge: 'Step 1 of 5 • Setup & Home Navigation',
-        title: 'Session Setup & "TC" Home Button',
+        badge: 'Step 1 of 5 • Setup & Home Screen',
+        title: 'Setup & Home Screen',
         hotspot: 1,
         overview: 'Set up a privacy-safe Secret Code, school site, facilitator, and week, switch across the 4 activities, or tap the "TC" logo anytime to return home.',
         studentTips: [
@@ -1082,12 +1089,12 @@
         ],
         facilitatorNotes: [
           'Confirm each learner uses a de-identified Secret Code (P01–P10) and selects the right School Site, Facilitator, and Week before starting.',
-          'Clicking the top-left "TC" badge via returnToStudioHome() resets to Step 1, clears active spotlighting, stops active voice dictation, resets the active status banner, and scrolls smoothly to the top.'
+          'Clicking the top-left "TC" badge returns to the Home Page, clears active spotlighting, stops active voice dictation, resets the active status banner, and returns the user to the top of the screen.'
         ],
         callouts: [
           { tag: 'Privacy First', text: 'Use Secret Codes only—never enter student real names.' },
           { tag: '4 Activities', text: 'STEM Map, Engineering Log, Story Card, and Tech Showcase.' },
-          { tag: '"TC" Home Logo', text: 'Returns to Step 1, clears spotlight, and scrolls to top.' }
+          { tag: 'Home Screen Logo', text: 'Returns to Step 1, clears spotlight, and scrolls to top.' }
         ]
       },
       2: {
@@ -1120,13 +1127,13 @@
           'Check your words in the box and add more whenever you want!'
         ],
         facilitatorNotes: [
-          'Dictation uses the browser Web Speech API and appends recognized speech to the target label or sentence field.',
-          'If speech recognition or microphone permission is unavailable in a browser or sandboxed iframe, a non-blocking banner appears so helpers can type dictated responses directly.'
+          'Tapping "Talk Into Mic" listens as a student speaks and adds their words right into the label or sentence box.',
+          'If the device, browser, or page view does not support voice typing or blocks the microphone, a gentle message appears at the top so a helper can easily type the student\'s words into the box instead.'
         ],
         callouts: [
           { tag: 'Type or Speak', text: 'Works on drawing labels and sentence prompt boxes.' },
           { tag: 'Live Preview', text: 'See your label and sentence together in My Story Preview.' },
-          { tag: 'Helper Fallback', text: 'Type directly if browser speech recognition is blocked.' }
+          { tag: 'Helper Fallback', text: 'Type directly if voice typing is unavailable or blocked.' }
         ]
       },
       4: {
@@ -1140,7 +1147,7 @@
         ],
         facilitatorNotes: [
           'Keep photos and videos focused on builds, sketches, and hands-on work to protect student privacy.',
-          'If live camera/MediaRecorder recording is restricted in an embedded frame, use "Upload Video" to attach a recorded clip.'
+          'If live camera recording is unavailable on a device or screen, use "Upload Video" to add a recorded clip.'
         ],
         callouts: [
           { tag: 'Builds Only', text: 'Focus pictures and videos on projects—no faces needed.' },
@@ -1176,17 +1183,17 @@
         title: 'Secret Code, School Site, Facilitator & Week',
         desc: 'Sets the de-identified session context using Secret Codes only—no student real names needed.',
         studentNote: 'Pick your Secret Code (like P01) and check the week with your helper.',
-        facilitatorNote: 'Confirm Secret Code, School Site, Facilitator, and Week before beginning an activity.',
+        facilitatorNote: 'Confirm Secret Code, School Site, Facilitator, and Week before beginning an activity. Clicking the top-left "TC" badge returns to the Home Page, clears active spotlighting, stops active voice dictation, resets the active status banner, and returns the user to the top of the screen.',
         hint: 'Cycle through sample Secret Codes (P01–P10) on the simulated screen.',
         buttonText: 'Cycle Sample Code'
       },
       2: {
-        badge: 'Hotspot 2 • "TC" Home & Activity Tabs',
+        badge: 'Hotspot 2 • Setup & Home Screen & Tabs',
         step: 1,
-        title: '"TC" Home Badge & Activity Tabs (1–4)',
-        desc: 'Tap "TC" in the top-left to return home, or tap any activity tab to switch between activities.',
-        studentNote: 'Tap "TC" to go back to the start or pick another activity tab.',
-        facilitatorNote: 'Clicking "TC" returns to the home view, stops active dictation, and scrolls to the top.',
+        title: 'Setup & Home Screen Badge & Activity Tabs (1–4)',
+        desc: 'Tap "TC" in the top-left to return to the home screen, or tap any activity tab to switch between activities.',
+        studentNote: 'Tap "TC" to go back to the home screen or pick another activity tab.',
+        facilitatorNote: 'Clicking the top-left "TC" badge returns to the Home Page, clears active spotlighting, stops active voice dictation, resets the active status banner, and returns the user to the top of the screen.',
         hint: 'Switch between sample Activities 1 through 4 on the screen.',
         buttonText: 'Switch Sample Activity'
       },
@@ -1206,7 +1213,7 @@
         title: 'Typing & Voice Dictation ("Talk Into Mic")',
         desc: 'Type words or tap "🎤 Talk Into Mic" to speak out loud into labels and sentence boxes.',
         studentNote: 'Tap "🎤 Talk Into Mic" and tell what you made, or type your words!',
-        facilitatorNote: 'If speech recognition is blocked or unsupported in a view, type dictated words directly.',
+        facilitatorNote: 'When a student taps "Talk Into Mic," their spoken words are typed into the box automatically. If voice typing is not available on a device or the microphone is turned off, a message appears at the top so a helper can type the student\'s words into the box instead.',
         hint: 'Swap a sample kid-friendly phrase into the preview and Playground sentence box.',
         buttonText: 'Swap Sample Phrase'
       },
@@ -1291,8 +1298,18 @@
     function jumpToSection(sectionId) {
       const target = document.getElementById(sectionId);
       if (!target) return;
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const navEl = document.getElementById('quick-section-nav');
+      const navHeight = navEl ? navEl.getBoundingClientRect().height : 88;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 24;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       setActiveNavJumpPill(sectionId);
+    }
+
+    function jumpToSetupAndHomeScreen() {
+      selectWalkthroughStep(1);
+      selectHotspot(1);
+      jumpToSection('walkthrough-section');
+      setActiveNavJumpPill('setup-home');
     }
 
     function setActiveNavJumpPill(sectionId) {
@@ -1300,28 +1317,43 @@
         'walkthrough-section': 'nav-jump-walkthrough',
         'simulator-section': 'nav-jump-simulator',
         'playground-section': 'nav-jump-playground',
-        'checklist-section': 'nav-jump-checklist'
+        'checklist-section': 'nav-jump-certificate'
       };
+      const shortLabels = {
+        'walkthrough-section': '5-Step Walkthrough',
+        'simulator-section': 'Workspace Simulator',
+        'playground-section': 'Live Playground',
+        'checklist-section': 'Get My Certificate'
+      };
+
       Object.entries(mapping).forEach(([secId, btnId]) => {
         const btn = document.getElementById(btnId);
         if (!btn) return;
         const active = secId === sectionId;
+        btn.setAttribute('aria-current', active ? 'true' : 'false');
         if (secId === 'checklist-section') {
           btn.className = active
-            ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavy text-tcGold border border-tcNavy hover:brightness-110 cursor-pointer transition'
-            : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcCream text-tcNavy border border-tcGold hover:brightness-95 cursor-pointer transition';
+            ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcCream text-tcNavy border-2 border-tcGold shadow-sm hover:brightness-95 cursor-pointer transition'
+            : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcCream text-tcNavy border border-tcGold shadow-xs hover:brightness-95 cursor-pointer transition';
           return;
         }
         btn.className = active
-          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavy text-white border border-tcNavy hover:brightness-110 cursor-pointer transition'
-          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcBg text-tcNavy border border-tcBorder hover:bg-tcCream hover:border-tcNavy cursor-pointer transition';
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcGold text-tcNavy border border-tcGold shadow-xs hover:brightness-105 cursor-pointer transition'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-tcNavyDark text-white border border-white/25 hover:bg-white/15 hover:border-tcGold cursor-pointer transition';
       });
+
+      const indicator = document.getElementById('active-section-indicator');
+      if (indicator && shortLabels[sectionId]) {
+        indicator.textContent = shortLabels[sectionId];
+      }
     }
 
     function syncActiveNavPillOnScroll() {
       const ids = ['walkthrough-section', 'simulator-section', 'playground-section', 'checklist-section'];
       let current = ids[0];
-      const offsetMark = window.scrollY + 150;
+      const navEl = document.getElementById('quick-section-nav');
+      const navHeight = navEl ? navEl.getBoundingClientRect().height : 88;
+      const offsetMark = window.scrollY + navHeight + 40;
       ids.forEach((id) => {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= offsetMark) {
@@ -1339,6 +1371,7 @@
         selectWalkthroughStep(1);
         clearHotspotSpotlight();
         dismissStatusBanner();
+        setActiveNavJumpPill('walkthrough-section');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } catch (err) {
         window.scrollTo(0, 0);
@@ -1346,6 +1379,7 @@
     }
 
     window.jumpToSection = jumpToSection;
+    window.jumpToSetupAndHomeScreen = jumpToSetupAndHomeScreen;
     window.returnToStudioHome = returnToStudioHome;
 
     /* ==================== AUDIENCE MODE SWITCHER ==================== */
@@ -1382,7 +1416,7 @@
     function selectWalkthroughStep(stepNum) {
       guideState.step = Number(stepNum) || 1;
       const tabTitles = {
-        1: '1. Setup & "TC" Home',
+        1: '1. Setup & Home Screen',
         2: '2. Draw & Make Bigger',
         3: '3. Talk Into Mic',
         4: '4. Photos & Video',
@@ -2050,7 +2084,7 @@
 
       if (!SpeechRecognition) {
         showBanner(
-          'Voice typing is unavailable in this browser/view. Type words directly or tap "+ Insert Sample Phrase" to practice.',
+          'Voice typing is not available on this screen right now. Type your words in the box or tap "+ Insert Sample Phrase" to practice.',
           'notice'
         );
         document.getElementById(fieldId)?.focus();
@@ -2101,7 +2135,7 @@
         rec.onerror = () => {
           stopDictation();
           showBanner(
-            'Microphone or speech recognition is unavailable here. Type your words in the box or tap "+ Insert Sample Phrase" to practice.',
+            'Could not hear voice typing right now. Type your words directly in the box or tap "+ Insert Sample Phrase" to practice.',
             'notice'
           );
         };
@@ -2114,7 +2148,7 @@
       } catch (err) {
         stopDictation();
         showBanner(
-          'Could not start voice dictation in this view. Type your words directly or tap "+ Insert Sample Phrase".',
+          'Could not start voice typing right now. Type your words directly in the box or tap "+ Insert Sample Phrase".',
           'notice'
         );
       }
@@ -2236,7 +2270,7 @@
       const stream = await requestPlaygroundCamera();
       if (!stream || typeof MediaRecorder === 'undefined') {
         showBanner(
-          'Live camera recording is unavailable in this view. Tap "Upload Video" to choose a video clip instead.',
+          'Live camera recording is not available right now. Tap "Upload Video" to pick a video clip instead.',
           'notice'
         );
         if (startBtn) startBtn.disabled = false;
@@ -2464,7 +2498,7 @@
     /**
      * Draws a high-resolution customized digital badge & completion certificate onto the reward canvas
      * using the warm Tech Club Studios palette (#FAF8F4, #F8E5C4, #112D4E, #FEBE02, #2C6638).
-     * Includes the current date/time stamp, uses "Tech Club Maker Badge", and omits any
+     * Includes the current date/time stamp, uses "TECH CLUB MAKER BADGE", and omits any
      * "Tech Club Studios (v9.4.3)" text.
      */
     function drawStudentCertificateCanvas(studentNameRaw, stampDateObj = new Date()) {
@@ -2479,29 +2513,23 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Warm cream/ivory certificate background
       ctx.fillStyle = '#FAF8F4';
       ctx.fillRect(0, 0, w, h);
 
-      // Clean white inner card fill
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(34, 34, w - 68, h - 68);
 
-      // Outer deep navy frame
       ctx.strokeStyle = '#112D4E';
       ctx.lineWidth = 14;
       ctx.strokeRect(20, 20, w - 40, h - 40);
 
-      // Inner vibrant gold border
       ctx.strokeStyle = '#FEBE02';
       ctx.lineWidth = 5;
       ctx.strokeRect(42, 42, w - 84, h - 84);
 
-      // Warm cream accent banner behind student name
       ctx.fillStyle = '#F8E5C4';
       ctx.fillRect(295, 228, 540, 88);
 
-      // Corner medallions in studio green and gold
       const drawCornerBadge = (cx, cy, fillHex) => {
         ctx.beginPath();
         ctx.arc(cx, cy, 14, 0, Math.PI * 2);
@@ -2513,7 +2541,6 @@
       drawCornerBadge(66, h - 66, '#FEBE02');
       drawCornerBadge(w - 66, h - 66, '#FEBE02');
 
-      // Left digital badge medallion ("TC")
       const bx = 175;
       const by = 305;
       const br = 88;
@@ -2544,7 +2571,6 @@
       ctx.font = 'bold 14px "Inter", sans-serif';
       ctx.fillText('MAKER BADGE', bx, by + 34);
 
-      // Right certificate typography
       const rx = 565;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
@@ -2561,7 +2587,6 @@
       ctx.font = '600 18px "Inter", sans-serif';
       ctx.fillText('Awarded proudly to', rx, 216);
 
-      // Student name inside warm cream highlight
       ctx.fillStyle = '#112D4E';
       const nameFontSize = displayName.length > 24 ? 34 : displayName.length > 16 ? 40 : 46;
       ctx.font = `bold ${nameFontSize}px "Fredoka", "Inter", sans-serif`;
@@ -2579,7 +2604,6 @@
       ctx.fillText('for completing all 4 Studio Checklist steps—', rx, 346);
       ctx.fillText('exploring, drawing, sharing ideas, and creating safely!', rx, 374);
 
-      // Date & Time stamp badge
       ctx.fillStyle = '#EBF3EC';
       ctx.fillRect(310, 412, 510, 50);
       ctx.strokeStyle = '#2C6638';
